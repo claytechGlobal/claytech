@@ -315,7 +315,9 @@
         });
         const json = await res.json().catch(() => ({}));
         if (!res.ok || !json.ok) {
-          status.textContent = json.error || "Something went wrong. Try again.";
+          status.textContent = res.status === 503
+            ? "We're finishing a connection on our side — please try again shortly."
+            : json.error || "Something went wrong. Try again.";
           return;
         }
         form.reset();
@@ -383,7 +385,9 @@
         });
         const json = await res.json().catch(() => ({}));
         if (!res.ok || !json.ok) {
-          demoStatus.textContent = json.error || "Something went wrong. Try again.";
+          demoStatus.textContent = res.status === 503
+            ? "We're finishing a connection on our side — please try again shortly."
+            : json.error || "Something went wrong. Try again.";
           return;
         }
         unlockDemo();

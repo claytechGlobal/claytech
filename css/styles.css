@@ -15,7 +15,11 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+/* The orbit diagram's rotating containers briefly extend past the viewport
+   on small screens (rotated squares have wider bounding boxes). Clipping
+   horizontal overflow stops the page from wobbling side to side without
+   breaking the animation. overflow-x: clip keeps position:sticky working. */
+html { scroll-behavior: smooth; scroll-padding-top: 88px; overflow-x: clip; }
 body {
   margin: 0;
   background: var(--paper);
@@ -23,6 +27,7 @@ body {
   font-family: var(--sans);
   font-size: 16px;
   line-height: 1.55;
+  overflow-x: clip;
 }
 img { max-width: 100%; }
 button, input, select, textarea { font: inherit; color: inherit; }
@@ -536,7 +541,8 @@ h2 { font-size: clamp(34px, 4vw, 48px); line-height: 1.12; max-width: 16em; }
 .demo-form input:focus { outline: 2px solid rgba(58, 208, 230, 0.5); border-color: #3ad0e6; }
 .demo-form .pill { grid-column: 1 / -1; width: 100%; }
 .demo-status { grid-column: 1 / -1; margin: 0; min-height: 1.3em; font-size: 14px; color: #ffd7e0; text-align: center; }
-.demo-video video { display: block; width: 100%; height: auto; background: #000; }
+.demo-video { padding: 22px 14px; display: grid; justify-items: center; }
+.demo-video video { display: block; width: min(100%, calc(min(76vh, 820px) * 0.5625)); height: auto; background: #000; border-radius: 12px; }
 .plan-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -840,10 +846,10 @@ h2 { font-size: clamp(34px, 4vw, 48px); line-height: 1.12; max-width: 16em; }
   .footer .pill { margin-left: 0; justify-self: start; }
 }
 @media (max-width: 720px) {
-  /* calmer mobile: no sliding marquee, no floating/spinning ornaments,
-     content just appears instead of sliding in */
+  /* calmer mobile: no sliding marquee, content appears instantly instead
+     of sliding in. The orbit diagram keeps its animations — they are what
+     position the tiles around the rings. */
   .strip { display: none; }
-  .tool-row li, .spin, .sat, .ring-spin { animation: none; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
   .demo-form { grid-template-columns: 1fr; }
   .contact-logo { height: 52px; margin-bottom: 16px; }
