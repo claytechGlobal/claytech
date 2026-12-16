@@ -327,4 +327,71 @@
       }
     });
   }
+
+  /* gated demo video — collect the visitor's info before the video unlocks.
+     The section stays hidden until the video file actually exists on the
+     server, so it only appears once the demo video is deployed. */
+  const demoSection = document.querySelector("[data-autoshow]");
+  if (demoSection) {
+    fetch("/videos/lead-automation-demo.mp4", { method: "HEAD" })
+      .then((res) => { if (res.ok) demoSection.removeAttribute("hidden"); })
+      .catch(() => {});
+  }
+  const demoForm = document.getElementById("demo-form");
+  const demoStatus = document.getElementById("demo-status");
+  const demoGate = document.getElementById("demo-gate");
+  const demoVideo = document.getElementById("demo-video");
+  if (demoForm && demoStatus && demoGate && demoVideo) {
+    const player = document.getElementById("demo-player");
+    function unlockDemo() {
+      demoGate.hidden = true;
+      demoVideo.hidden = false;
+      try { localStorage.setItem("ct-demo-unlocked", "1"); } catch {}
+      if (player) player.play().catch(() => {});
+    }
+    try { if (localStorage.getItem("ct-demo-unlocked") === "1") unlockDemo(); } catch {}
+
+    demoForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      demoStatus.textContent = "";
+      const data = Object.fromEntries(new FormData(demoForm));
+      data.focus = "Demo video";
+      data.message = "Lead from the gated demo video on the website.";
+      if (!String(data.name || "").trim()) {
+        demoStatus.textContent = "Please add your name.";
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(data.email || "").trim())) {
+        demoStatus.textContent = "Please add a valid email.";
+        return;
+      }
+      if (!String(data.phone || "").trim()) {
+        demoStatus.textContent = "Please add a phone number.";
+        return;
+      }
+      if (!String(data.business || "").trim()) {
+        demoStatus.textContent = "Please add your business name.";
+        return;
+      }
+      const button = demoForm.querySelector("button[type=submit]");
+      button.disabled = true;
+      try {
+        const res = await fetch("/api/schedule", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data)
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || !json.ok) {
+          demoStatus.textContent = json.error || "Something went wrong. Try again.";
+          return;
+        }
+        unlockDemo();
+      } catch {
+        demoStatus.textContent = "Could not reach the server. Try again in a moment.";
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
 })();

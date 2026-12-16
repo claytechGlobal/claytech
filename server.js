@@ -35,6 +35,7 @@ const types = {
   ".json": "application/json; charset=utf-8",
   ".png": "image/png",
   ".webp": "image/webp",
+  ".mp4": "video/mp4",
   ".ico": "image/x-icon"
 };
 

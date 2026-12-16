@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Claytech Global — Automate Your Business With Agents</title>
   <meta name="description" content="Create agents that handle the repetitive work, connect your business systems, and help your business run with less manual effort.">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Literata:opsz,wght@7..72,400;7..72,500&display=swap" rel="stylesheet">
@@ -14,8 +15,7 @@
 <body id="top">
   <header class="nav-wrap">
     <a class="logo" href="#top">
-      <svg viewBox="0 0 28 28" width="22" height="22" aria-hidden="true"><circle cx="14" cy="14" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="14" cy="14" r="2.4" fill="currentColor"/></svg>
-      <span>Claytech</span>
+      <img class="logo-img" src="/images/claytech-logo.webp" alt="Claytech Automation" width="1417" height="1110">
     </a>
     <nav class="nav-links" id="nav-links">
       <a href="#services">Services</a>
@@ -136,6 +136,46 @@
               <time data-clock></time>
             </header>
             <div class="phone-feed" id="phone-feed"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section demo reveal" id="demo" hidden data-autoshow>
+      <div class="wrap">
+        <p class="kicker"><i class="live-dot"></i> See it working</p>
+        <h2>Watch the AI lead automation system in action.</h2>
+        <p class="demo-lead">A recorded walkthrough: leads come in, the agents follow up by text and email, book the appointment, and send confirmations and reminders — without anyone touching it.</p>
+        <div class="demo-frame">
+          <div class="demo-gate" id="demo-gate">
+            <div class="demo-lock" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M8 10V7a4 4 0 0 1 8 0v3"/><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M12 14v3"/></svg>
+            </div>
+            <h3>The full demo is one quick step away</h3>
+            <p class="demo-sub">Enter your details and the video plays right away.</p>
+            <form id="demo-form" class="demo-form" novalidate>
+              <label>Name
+                <input name="name" type="text" autocomplete="name" required maxlength="120">
+              </label>
+              <label>Email
+                <input name="email" type="email" autocomplete="email" required maxlength="180">
+              </label>
+              <label>Phone
+                <input name="phone" type="tel" autocomplete="tel" required maxlength="40">
+              </label>
+              <label>Business
+                <input name="business" type="text" autocomplete="organization" required maxlength="160">
+              </label>
+              <input class="hp" type="text" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <button class="pill pill-blue" type="submit" id="demo-submit">Unlock the demo</button>
+              <p class="demo-status" id="demo-status" role="status"></p>
+            </form>
+          </div>
+          <div class="demo-video" id="demo-video" hidden>
+            <video id="demo-player" controls playsinline preload="metadata" poster="/images/demo-poster.jpg">
+              <source src="/videos/lead-automation-demo.mp4" type="video/mp4">
+              Your browser cannot play this video.
+            </video>
           </div>
         </div>
       </div>
@@ -319,7 +359,8 @@
 
     <section class="section close reveal" id="schedule">
       <div class="wrap close-grid">
-        <div>
+        <div class="close-copy">
+          <img class="contact-logo" src="/images/claytech-logo.webp" alt="Claytech Automation" width="1417" height="1110">
           <h2>Ready to Stop Managing Every Little Task Yourself?</h2>
           <p>Discover how business agents can automate repetitive workflows, follow up with leads, manage customer communication, and give you more time to focus on growth.</p>
         </div>
@@ -363,8 +404,7 @@
   <footer class="footer">
     <div class="wrap footer-row">
       <a class="logo" href="#top">
-        <svg viewBox="0 0 28 28" width="22" height="22" aria-hidden="true"><circle cx="14" cy="14" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="14" cy="14" r="2.4" fill="currentColor"/></svg>
-        <span>Claytech Global</span>
+        <img class="logo-img footer-logo" src="/images/claytech-logo.webp" alt="Claytech Automation" width="1417" height="1110">
       </a>
       <p>Create agents that handle the repetitive work, connect your business systems, and help your business run with less manual effort.</p>
       <a class="pill pill-dark" href="#schedule">Schedule My Free Training</a>
